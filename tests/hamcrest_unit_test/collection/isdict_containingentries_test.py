@@ -86,6 +86,11 @@ class IsDictContainingEntriesTest(MatcherTest):
             "a dictionary containing {'a': <1>, 'b': <2>}", has_entries("a", 1, "b", 2)
         )
 
+    def testDescriptionSortsComparableKeys(self):
+        self.assert_description(
+            "a dictionary containing {'a': <1>, 'b': <2>}", has_entries("b", 2, "a", 1)
+        )
+
     def testSuccessfulMatchDoesNotGenerateMismatchDescription(self):
         self.assert_no_mismatch_description(has_entries("a", 1), {"a": 1})
 

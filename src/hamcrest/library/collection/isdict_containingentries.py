@@ -15,7 +15,11 @@ V = TypeVar("V")
 
 class IsDictContainingEntries(BaseMatcher[Mapping[K, V]]):
     def __init__(self, value_matchers) -> None:
-        self.value_matchers = list(value_matchers.items())
+        items = list(value_matchers.items())
+        try:
+            self.value_matchers = sorted(items)
+        except TypeError:
+            self.value_matchers = items
 
     def _not_a_dictionary(
         self, item: Mapping[K, V], mismatch_description: Optional[Description]

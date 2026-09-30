@@ -1,0 +1,1 @@
+Fixed ``has_entries()`` with dictionary keys that cannot be sorted.
